@@ -46,6 +46,8 @@ behaves. `docs/research.md` captures empirical findings about the Braiins market
 
 The root `package.json` holds the Hashrate Pilot application version used by the daemon, dashboard and Docker image. The original Umbrel listing under `rdouma-hashrate-autopilot/` describes the legacy application.
 
+For StartOS work, check the tested package revision, device validation status and proposed Community submission path in the [maintainer handoff](docs/startos-successor-handoff.md).
+
 ## Commit and PR style
 
 - Match the existing commit style (look at recent `git log`). Imperative subject, body explains the "why", focused 

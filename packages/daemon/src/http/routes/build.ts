@@ -47,12 +47,8 @@ function readBuildInfo(): BuildInfo {
   let version = process.env['APP_VERSION']?.trim() ?? '';
   if (!version) {
     try {
-      const manifest = readFileSync(
-        resolve(repoRoot, 'rdouma-hashrate-autopilot/umbrel-app.yml'),
-        'utf8',
-      );
-      const match = manifest.match(/^version:\s*"?([^"\s]+)"?\s*$/m);
-      if (match?.[1]) version = match[1];
+      const manifest = readFileSync(resolve(repoRoot, 'package.json'), 'utf8');
+      version = (JSON.parse(manifest) as { version: string }).version;
     } catch {
       // manifest unavailable
     }

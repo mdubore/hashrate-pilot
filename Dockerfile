@@ -23,15 +23,8 @@ ARG NODE_VERSION=22
 # arg every Docker-baked dashboard footer would say "dev".
 ARG GIT_SHA=dev
 
-# App semver version threaded in the same way. .dockerignore also
-# excludes rdouma-hashrate-autopilot/ (the Umbrel app dir where the
-# canonical umbrel-app.yml lives), so vite.config.ts cannot read the
-# manifest off disk during a Docker build - without this arg the
-# footer would say "vunknown" (incident 2026-04-27). Bare-metal
-# builds skip this and fall through to the file read in
-# vite.config.ts. Default "unknown" is the same fallback string the
-# vite path uses, so a missing arg surfaces visibly in the footer.
-ARG APP_VERSION=unknown
+# Optional packager override. The default version comes from the root package.json.
+ARG APP_VERSION
 
 # ---------------------------------------------------------------------------
 # Builder
@@ -88,6 +81,9 @@ RUN pnpm build
 # ---------------------------------------------------------------------------
 FROM node:${NODE_VERSION}-slim AS runtime
 WORKDIR /app
+ARG GIT_SHA
+ARG APP_VERSION
+ENV GIT_SHA=${GIT_SHA} APP_VERSION=${APP_VERSION}
 
 # Pull the runnable bits from the builder. We need:
 #   - node_modules (production deps + workspace symlinks)
@@ -98,15 +94,7 @@ WORKDIR /app
 COPY --from=builder /app/node_modules /app/node_modules
 COPY --from=builder /app/packages /app/packages
 COPY --from=builder /app/package.json /app/pnpm-workspace.yaml ./
-# /api/build reads BUILD_NUMBER off disk to report the running
-# build. Without this copy, the endpoint returned `build: 0`
-# inside the container, the dashboard's `daemon > dashboard`
-# banner check could never trigger, and the "new version
-# available" prompt never appeared on Docker / Umbrel installs
-# (operator caught it after v1.5.1 -> v1.5.2 on Umbrel went
-# unnoticed). The umbrel-app.yml manifest is excluded from the
-# build context via .dockerignore on purpose; `version` instead
-# comes from the APP_VERSION env var the publish workflow sets.
+# The dashboard footer and /api/build report the same version and build.
 COPY --from=builder /app/BUILD_NUMBER ./
 
 # Persistent state directory. Operators should mount a volume here

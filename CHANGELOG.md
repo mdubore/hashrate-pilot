@@ -1,5 +1,9 @@
 # Changelog
 
+## Hashrate Pilot 2.0.0 (in testing)
+
+The first Hashrate Pilot version continues Hashrate Autopilot v1.18.4. Existing installations keep using v1 until the operator migrates. The dashboard can verify a Braiins ID key and switch the existing database to v2 in DRY-RUN. The release also includes the DATUM status-page fallback used on StartOS. [Migration instructions](docs/configuration.md#braiins-hashpower-api-version)
+
 ## 2026-11-27
 
 ### `[Fix]` Read DATUM Gateway statistics on StartOS

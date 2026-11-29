@@ -44,6 +44,8 @@ Useful commands:
 behaves. `docs/research.md` captures empirical findings about the Braiins marketplace that we learned the hard way 
 (e.g. that it's pay-your-bid, not CLOB - this matters for any pricing change).
 
+The root `package.json` holds the Hashrate Pilot application version used by the daemon, dashboard and Docker image. The original Umbrel listing under `rdouma-hashrate-autopilot/` describes the legacy application.
+
 ## Commit and PR style
 
 - Match the existing commit style (look at recent `git log`). Imperative subject, body explains the "why", focused 

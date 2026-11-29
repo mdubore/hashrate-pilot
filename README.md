@@ -4,7 +4,7 @@ Hashrate Pilot monitors the Braiins Hashpower marketplace and manages rented has
 
 This community-maintained project continues Remco Douma’s MIT-licensed Hashrate Autopilot. Upstream ended releases at v1.18.4 and welcomed a community v2 port. [Original project](https://github.com/rdouma/hashrate-autopilot) · [Maintainer’s announcement](https://github.com/rdouma/hashrate-autopilot/discussions/406)
 
-**Current status.** The v2 implementation is available from source. Automated tests exercise the migration, bid handling, and dashboard with simulated marketplace responses. A read-only check with a real Braiins ID account is still pending. [Build from source](#installation) · [Report an issue](https://github.com/mdubore/hashrate-pilot/issues)
+**Current status.** Hashrate Pilot 2.0.0 is available from source for testing. Automated tests exercise the migration, bid handling, and dashboard with simulated marketplace responses. A read-only check with a real Braiins ID account is still pending. [Build from source](#installation) · [Report an issue](https://github.com/mdubore/hashrate-pilot/issues)
 
 > 💬 **New here, or something not behaving as expected?** The **[FAQ](FAQ.md)** covers the common setup and Profit & Loss questions - how the pieces fit together, what to put in the Stratum host field (and why a LAN IP won't work), and why your Profit & Loss can read as a loss early on.
 
@@ -566,6 +566,8 @@ Build Hashrate Pilot from this repository using Docker or Node. The daemon needs
 | [Docker](#path-b---docker-on-a-linux-box) | Build an image locally and mount a volume for the database. |
 | [Node](#path-c---bare-metal-node-install) | Use Node 22.22.2 or newer on the 22.x line, with pnpm 10.33.0. |
 | [Encrypted configuration](#path-d---power-user-cli-with-sops) | Add SOPS and age to the Node installation to manage secrets in an encrypted file. |
+
+**StartOS upgrade testing.** For an existing Hashrate Autopilot installation, select DRY-RUN, wait for any bid change to finish, and back up the service. Install the Hashrate Pilot test package as an update to the existing service. Your installation keeps its v1 credentials until you choose **Config → Pool & Payout → Security & credentials → Migrate to Braiins ID**. The package connects to Bitcoin Core, Knots (pre-RDTS) or Roots and fills in the DATUM and Electrum addresses. Use the StartOS **Select Electrum Server** action to choose Electrs or Fulcrum. [Braiins migration](docs/configuration.md#braiins-hashpower-api-version)
 
 The original Umbrel listing installs Hashrate Autopilot v1.18.4. Hashrate Pilot’s first packaged release is pending. [Upstream Umbrel migration notes](docs/migrating-from-community-store.md)
 

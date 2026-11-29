@@ -1,6 +1,6 @@
 {
-  "name": "hashrate-autopilot",
-  "version": "0.1.0",
+  "name": "hashrate-pilot",
+  "version": "2.0.0",
   "description": "Autopilot and monitor for renting hashrate from marketplaces (Braiins Hashpower today, marketplace-agnostic by design) and routing it to your own Ocean non-custodial mining pool.",
   "private": true,
   "type": "module",
